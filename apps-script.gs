@@ -39,18 +39,23 @@ function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-// ---- Голосование за формат (лист «Формат») ----
-const FORMAT_FIXED = [
-  'Общий корпоратив с другими коллективами (шоу-программа, социализация)',
-  'Свой корпоратив в VIP-зале заведения с шоу-программой от Show Today и т.п.'
-];
+// ---- Голосования с вариантами: «Формат» и «Место» ----
+// Каждое — свой лист с колонками: id, Имя, Выбор, Свой вариант, Обновлено
+const POLLS = {
+  format: { sheet: 'Формат', fixed: [
+    'Общий корпоратив с другими коллективами (шоу-программа, социализация)',
+    'Свой корпоратив в VIP-зале заведения с шоу-программой от Show Today и т.п.'
+  ] },
+  place: { sheet: 'Место', fixed: ['Ария'] }
+};
 const FHEAD = ['id', 'Имя', 'Выбор', 'Свой вариант', 'Обновлено'];
 
-function formatSheet_() {
-  const sh = sheet_('Формат');
+function pollSheet_(kind) {
+  const sh = sheet_(POLLS[kind].sheet);
   if (sh.getLastRow() === 0) sh.appendRow(FHEAD);
   return sh;
 }
+const formatSheet_ = () => pollSheet_('format');
 
 const nameKey_ = s => String(s || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
 const clean_ = s => String(s || '').replace(/[\r\n]+/g, ' ').trim();
@@ -89,11 +94,13 @@ function dedupe_(sh, timeCol) {
 }
 
 function cleanDuplicates_() {
-  return dedupe_(answers_(), 6) + dedupe_(formatSheet_(), 5);
+  let n = dedupe_(answers_(), 6);
+  Object.keys(POLLS).forEach(k => { n += dedupe_(pollSheet_(k), 5); });
+  return n;
 }
 
-function readFormat_() {
-  const sh = formatSheet_();
+function readPoll_(kind) {
+  const sh = pollSheet_(kind);
   const rows = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, FHEAD.length).getValues() : [];
   return rows.filter(r => r[0]).map(r => ({
     id: String(r[0]), name: String(r[1]),
@@ -102,23 +109,23 @@ function readFormat_() {
   }));
 }
 
-// Все варианты: два фиксированных + «свои варианты» людей (без дублей по регистру)
-function formatOptions_(votes) {
+// Все варианты: фиксированные + «свои варианты» людей (без дублей по регистру и пробелам)
+function pollOptions_(kind, votes) {
   const out = [], seen = {};
   const add = s => { const k = nameKey_(s); if (s && !seen[k]) { seen[k] = true; out.push(s); } };
-  FORMAT_FIXED.forEach(add);
+  POLLS[kind].fixed.forEach(add);
   votes.forEach(v => add(v.own));
   votes.forEach(v => v.choices.forEach(add));
   return out;
 }
 
-function saveFormat_(b) {
+function savePoll_(kind, b) {
   const id = String(b.id || '').slice(0, 64);
   const name = clean_(b.name).slice(0, 60);
   if (!id || !name) return json_({ ok: false, error: 'Нужны имя и id' });
   const own = clean_(b.own).slice(0, 120);
-  const votes = readFormat_();
-  const allowed = formatOptions_(votes);
+  const votes = readPoll_(kind);
+  const allowed = pollOptions_(kind, votes);
   if (own) allowed.push(own);
   const keys = allowed.map(nameKey_);
   const choices = [];
@@ -130,22 +137,25 @@ function saveFormat_(b) {
   if (!choices.length) return json_({ ok: false, error: 'Выберите хотя бы один вариант' });
 
   // один голос на человека: ищем по имени, потом по устройству
-  const sh = formatSheet_();
+  const sh = pollSheet_(kind);
   const r = findRow_(sh, id, name);
   sh.getRange(r, 1, 1, 4).setNumberFormat('@');
   sh.getRange(r, 1, 1, FHEAD.length).setValues([[id, name, choices.join('\n'), own, new Date()]]);
   return null;
 }
 
+function pollPublic_(kind) {
+  const votes = readPoll_(kind);
+  return {
+    options: pollOptions_(kind, votes),
+    votes: votes.map(v => ({ id: hash_(v.id), choices: v.choices, own: v.own }))  // без имён
+  };
+}
+
 // GET: все ответы (id не отдаём наружу целиком — только его хэш, чтобы нельзя было переписать чужой ответ)
 function doGet() {
   const list = readAll_().map(r => ({ ...r, id: hash_(r.id) }));
-  const votes = readFormat_();
-  const format = {
-    options: formatOptions_(votes),
-    votes: votes.map(v => ({ id: hash_(v.id), choices: v.choices, own: v.own }))  // без имён
-  };
-  return json_({ ok: true, responses: list, format });
+  return json_({ ok: true, responses: list, format: pollPublic_('format'), place: pollPublic_('place') });
 }
 
 // POST: сохранить или обновить свой ответ
@@ -154,8 +164,8 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const b = JSON.parse(e.postData.contents);
-    if (b.kind === 'format') {
-      const err = saveFormat_(b);
+    if (POLLS[b.kind]) {
+      const err = savePoll_(b.kind, b);
       if (err) return err;
       updateSummary_();
       return json_({ ok: true });
@@ -203,19 +213,21 @@ function updateSummary_() {
   sh.getRange(last, 1, 1, 2).setValues([['Не придут совсем', out.length]]).setFontWeight('bold');
   if (out.length) sh.getRange(last, 5).setValue(out.map(r => r.name).join(', '));
 
-  // Формат
-  const votes = readFormat_();
-  const opts = formatOptions_(votes);
-  const frows = opts.map(o => {
-    const who = votes.filter(v => v.choices.map(nameKey_).indexOf(nameKey_(o)) >= 0);
-    return [o, who.length, votes.length, votes.length ? who.length / votes.length : 0, who.map(v => v.name).join(', ')];
-  }).sort((a, b) => b[1] - a[1]);
-  const f0 = last + 2;
-  sh.getRange(f0, 1, 1, 5).setValues([['Формат', 'Голосов', 'Проголосовали', 'Доля', 'Кто']]).setFontWeight('bold');
-  if (frows.length) {
-    sh.getRange(f0 + 1, 1, frows.length, 5).setValues(frows);
-    sh.getRange(f0 + 1, 4, frows.length, 1).setNumberFormat('0%');
-  }
+  // Формат и Место
+  let f0 = last + 2;
+  Object.keys(POLLS).forEach(kind => {
+    const votes = readPoll_(kind);
+    const frows = pollOptions_(kind, votes).map(o => {
+      const who = votes.filter(v => v.choices.map(nameKey_).indexOf(nameKey_(o)) >= 0);
+      return [o, who.length, votes.length, votes.length ? who.length / votes.length : 0, who.map(v => v.name).join(', ')];
+    }).sort((a, b) => b[1] - a[1]);
+    sh.getRange(f0, 1, 1, 5).setValues([[POLLS[kind].sheet, 'Голосов', 'Проголосовали', 'Доля', 'Кто']]).setFontWeight('bold');
+    if (frows.length) {
+      sh.getRange(f0 + 1, 1, frows.length, 5).setValues(frows);
+      sh.getRange(f0 + 1, 4, frows.length, 1).setNumberFormat('0%');
+    }
+    f0 += frows.length + 2;
+  });
   sh.autoResizeColumns(1, 5);
 }
 
