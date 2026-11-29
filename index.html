@@ -285,30 +285,22 @@ h2 + .sub { margin-top: 4px; }
     </div>
 
     <div class="panel">
-      <div class="card-head"><h2>Когда</h2><button class="linkbtn" type="button" id="date-more">Подробнее</button></div>
+      <h2>Когда</h2>
       <div class="summary">
         <div class="stat"><b id="s-total">0</b><span id="s-total-sub">человек ответили</span></div>
         <div class="stat"><b id="s-best">—</b><span>лучший день</span></div>
         <div class="stat"><b id="s-full">0</b><span>дней, когда могут все</span></div>
       </div>
-      <div class="mini" id="mini"></div>
-      <div class="legend">
-        <span><i class="sw l0"></i>могут все</span>
-        <span><i class="sw l1"></i>не могут 1–2</span>
-        <span><i class="sw l2"></i>не могут 3–5</span>
-        <span><i class="sw l3"></i>не могут 6 и больше</span>
-      </div>
       <div class="note" id="res-empty">Пока никто не ответил.</div>
-      <div id="date-full" hidden>
-        <div id="res-body" style="display:none;gap:18px">
-          <h3>Лучшие дни</h3>
-          <ol class="top" id="top"></ol>
-          <h3>Календарь</h3>
-          <div class="grid heat" id="cal-heat"></div>
-          <div class="detail" id="detail"><h3>Нажмите на день, чтобы увидеть, кто не может</h3></div>
-          <h3>Кто ответил</h3>
-          <ul class="who" id="who"></ul>
+      <div id="res-body" style="display:none;gap:14px">
+        <div class="grid heat" id="cal-heat"></div>
+        <div class="legend">
+          <span><i class="sw l0"></i>могут все</span>
+          <span><i class="sw l1"></i>не могут 1–2</span>
+          <span><i class="sw l2"></i>не могут 3–5</span>
+          <span><i class="sw l3"></i>не могут 6 и больше</span>
         </div>
+        <div class="detail" id="detail"><h3>Нажмите на день, чтобы увидеть, кто не может</h3></div>
       </div>
     </div>
 
@@ -453,35 +445,12 @@ h2 + .sub { margin-top: 4px; }
     $("s-total-sub").textContent = out ? `выбирают дату · ещё ${out} не придут совсем` : "человек ответили";
     $("res-empty").hidden = n > 0;
     $("res-body").style.display = n ? "grid" : "none";
-    $("date-more").hidden = !n;
-
-    // mini calendar: 3 weeks × Tue–Sat
-    const mini = $("mini"); mini.textContent = "";
-    for (const w of ["Вт","Ср","Чт","Пт","Сб"]) mini.appendChild(el("div", "dow", w));
-    for (const x of days) {
-      const c = el("div", "c " + (n ? level(x.no.length) : "l-"), x.d);
-      c.title = n ? `${label(x.d)}: могут ${x.can} из ${n}` : label(x.d);
-      mini.appendChild(c);
-    }
     if (!n) { $("s-best").textContent = "—"; $("s-full").textContent = "0"; return { n, best: null }; }
 
     const ranked = [...days].sort((a, b) => b.can - a.can || a.d - b.d);
     const best = ranked[0];
     $("s-best").textContent = `${best.d} дек`;
     $("s-full").textContent = days.filter(x => x.can === n).length;
-
-    const top = $("top"); top.textContent = "";
-    ranked.slice(0, 7).forEach((x, i) => {
-      const li = el("li", selDay === x.d ? "sel" : "");
-      const mid = el("div"); mid.style.minWidth = "0";
-      const t = el("div", null, label(x.d)); t.style.fontWeight = "600";
-      const bar = el("div", "bar"); const fill = el("i"); fill.style.width = (x.can / n * 100) + "%"; bar.appendChild(fill);
-      mid.append(t, bar);
-      const c = el("span", "cnt", x.can); c.appendChild(el("small", null, ` / ${n} могут`));
-      li.append(el("span", "rank", i + 1), mid, c);
-      li.onclick = () => { selDay = x.d; renderRes(); };
-      top.appendChild(li);
-    });
 
     buildGrid($("cal-heat"), d => {
       const x = days.find(y => y.d === d);
@@ -504,22 +473,8 @@ h2 + .sub { margin-top: 4px; }
       det.appendChild(p);
     } else det.appendChild(el("h3", null, "Нажмите на день, чтобы увидеть, кто не может"));
 
-    const who = $("who"); who.textContent = "";
-    [...responses].sort((a, b) => (a.name || "").localeCompare(b.name || "", "ru")).forEach(r => {
-      const li = el("li");
-      const k = (r.busy || []).length;
-      li.append(el("span", null, (r.name || "Без имени") + (r.dept ? ` · ${r.dept}` : "")),
-                el("span", null, r.none ? "не придёт ни в один день" : k ? `не может: ${k} дн.` : "может в любой день"));
-      if (r.comment) li.appendChild(el("span", "cmt", "«" + r.comment + "»"));
-      who.appendChild(li);
-    });
     return { n, best };
   }
-  $("date-more").onclick = () => {
-    const f = $("date-full"); f.hidden = !f.hidden;
-    $("date-more").textContent = f.hidden ? "Подробнее" : "Свернуть";
-  };
-
   // ---- option polls (format, place)
   const POLLS = {
     fmt:   { kind: "format", fixed: ["Общий корпоратив с другими коллективами (шоу-программа, социализация)", "Свой корпоратив в VIP-зале заведения с шоу-программой от Show Today и т.п."] },
