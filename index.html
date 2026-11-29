@@ -151,6 +151,38 @@ h2 + .sub { margin-top: 4px; }
 .fres .mine { color: var(--accent); font-size: 12px; font-weight: 700; margin-left: 6px; white-space: nowrap; }
 .fres .bar { margin-top: 0; height: 8px; }
 [hidden] { display: none !important; }
+.back { display: inline-flex; align-items: center; gap: 6px; font: 600 14px var(--font-body); color: var(--accent); text-decoration: none; width: fit-content; }
+.back:hover { text-decoration: underline; }
+.cards { display: grid; gap: 10px; }
+.card { display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; color: var(--fg); text-decoration: none; transition: border-color .12s; }
+.card:hover { border-color: var(--accent); }
+.card .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgb(var(--heat-hi) / .12); color: var(--accent); flex: none; }
+.card .ic svg { width: 22px; height: 22px; }
+.card .tx { flex: 1; min-width: 0; }
+.card .tx b { display: block; font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; }
+.card .tx span { font-size: 14px; color: var(--muted); }
+.card .arr { color: var(--muted); font-size: 20px; }
+.card.res { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.card.res .ic { background: rgb(255 255 255 / .16); color: var(--accent-fg); }
+.card.res .tx span, .card.res .arr { color: var(--accent-fg); opacity: .8; }
+.next { display: inline-flex; font: 700 15px var(--font-body); color: var(--accent); text-decoration: none; }
+.next:hover { text-decoration: underline; }
+.leaders { display: grid; gap: 10px; }
+.leader { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; font-size: 15px; }
+.leader .k { color: var(--accent); font-weight: 700; }
+.leader .v { font-weight: 600; }
+.leader .v small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
+.leader .n { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mini { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; max-width: 360px; }
+.mini .dow { font-size: 10px; }
+.mini .c { aspect-ratio: 1 / 1; border-radius: 7px; display: grid; place-items: center; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mini .c.l0 { background: var(--l0); color: var(--l0-fg); } .mini .c.l1 { background: var(--l1); color: var(--l1-fg); }
+.mini .c.l2 { background: var(--l2); color: var(--l2-fg); } .mini .c.l3 { background: var(--l3); color: var(--l3-fg); }
+.mini .c.l- { background: var(--heat0); color: var(--muted); }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.linkbtn { font: 700 14px var(--font-body); color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
+.linkbtn:hover { text-decoration: underline; }
+#date-full { display: grid; gap: 18px; border-top: 1px solid var(--line); padding-top: 18px; }
 </style>
 </head>
 <body>
@@ -158,17 +190,34 @@ h2 + .sub { margin-top: 4px; }
 <div class="wrap">
   <header>
     <div class="eyebrow">Новогодний корпоратив · декабрь 2026</div>
-    <h1>Когда соберёмся?</h1>
-    <p>Выбираем из 15 дней: вторник–суббота, с 8 по 26 декабря. Отметьте дни, когда вы <b>не можете</b>, остальные считаем свободными. На вкладке «Формат» можно проголосовать, как отмечаем.</p>
+    <a class="back" href="#" id="back" hidden>← Все вопросы</a>
+    <h1 id="title">Давайте решим вместе</h1>
+    <p id="lead">Три коротких вопроса: когда, как и где отмечаем. Отвечайте в любом порядке, а итоги можно посмотреть в любой момент.</p>
   </header>
 
-  <div class="tabs" role="tablist">
-    <button id="tab-date" role="tab" aria-selected="true">Дата <span id="tab-count"></span></button>
-    <button id="tab-fmt" role="tab" aria-selected="false">Формат <span id="tab-fcount"></span></button>
-  </div>
+  <!-- HOME -->
+  <nav id="page-home" class="page cards">
+    <a class="card" href="#date">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></span>
+      <span class="tx"><b>Когда</b><span>Отметьте дни, когда не можете</span></span><span class="arr">›</span>
+    </a>
+    <a class="card" href="#fmt">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l5-15 10 10z"/><path d="M14 4l1 2M20 9l-2 1M18 3l-1 2"/></svg></span>
+      <span class="tx"><b>Как отмечаем</b><span>Общий праздник или свой зал</span></span><span class="arr">›</span>
+    </a>
+    <a class="card" href="#place">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+      <span class="tx"><b>Где</b><span>Выберите место</span></span><span class="arr">›</span>
+    </a>
+    <a class="card res" href="#res">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+      <span class="tx"><b>Итоги</b><span>Что выбрала команда</span></span><span class="arr">›</span>
+    </a>
+  </nav>
 
-  <div id="page-date" class="page">
-  <section id="view-me" class="panel">
+  <!-- DATE -->
+  <section id="page-date" class="page" hidden>
+  <div class="panel">
     <div class="fields">
       <label>Имя и фамилия<input id="f-name" maxlength="60" placeholder="Например, Айгерим С." autocomplete="name"></label>
       <label>Отдел (необязательно)<input id="f-dept" maxlength="40" placeholder="Продажи"></label>
@@ -190,128 +239,169 @@ h2 + .sub { margin-top: 4px; }
       <button class="btn ghost" id="clear" type="button">Сбросить дни</button>
       <span class="status" id="status" role="status"></span>
     </div>
+    <a class="next" href="#fmt" id="date-next" hidden>Дальше: как отмечаем →</a>
     <div class="note" id="offline-note" hidden></div>
+  </div>
   </section>
 
-  <section id="gate-date" class="panel gate">
-    <div><b>Итоги по датам</b><p>Откроются, как только вы сохраните свой ответ.</p></div>
-    <button class="btn ghost" type="button" id="peek-date">Показать без ответа</button>
-  </section>
-
-  <section id="view-res" class="panel" hidden>
-    <h2>Итоги по датам</h2>
-    <div class="summary">
-      <div class="stat"><b id="s-total">0</b><span id="s-total-sub">человек ответили</span></div>
-      <div class="stat"><b id="s-best">—</b><span>лучший день</span></div>
-      <div class="stat"><b id="s-full">0</b><span>дней, когда могут все</span></div>
+  <!-- FORMAT -->
+  <section id="page-fmt" class="page" hidden>
+  <div class="panel">
+    <p class="sub">Можно выбрать несколько. Свой вариант появится в списке, и за него смогут проголосовать другие.</p>
+    <label>Имя и фамилия<input id="fmt-name" maxlength="60" placeholder="Например, Айгерим С." autocomplete="name"></label>
+    <p class="sub" id="fmt-hint" hidden>Подставили из вашего прошлого ответа</p>
+    <div class="opts" id="fmt-opts"></div>
+    <label>Свой вариант (необязательно)<input id="fmt-own" maxlength="120" placeholder="Например: баня с коллегами"></label>
+    <div class="actions">
+      <button class="btn" id="fmt-save">Проголосовать</button>
+      <span class="status" id="fmt-status" role="status"></span>
     </div>
-    <div class="note" id="res-empty">Пока никто не ответил. Как только появятся ответы, здесь будет рейтинг дней.</div>
-    <div id="res-body" style="display:none;gap:18px">
-      <h2>Лучшие дни</h2>
-      <ol class="top" id="top"></ol>
-      <h2>Карта месяца</h2>
-      <div class="grid heat" id="cal-heat"></div>
+    <a class="next" href="#place" id="fmt-next" hidden>Дальше: где →</a>
+  </div>
+  </section>
+
+  <!-- PLACE -->
+  <section id="page-place" class="page" hidden>
+  <div class="panel">
+    <p class="sub">Можно выбрать несколько. Свой вариант появится в списке, и за него смогут проголосовать другие.</p>
+    <label>Имя и фамилия<input id="place-name" maxlength="60" placeholder="Например, Айгерим С." autocomplete="name"></label>
+    <p class="sub" id="place-hint" hidden>Подставили из вашего прошлого ответа</p>
+    <div class="opts" id="place-opts"></div>
+    <label>Свой вариант (необязательно)<input id="place-own" maxlength="120" placeholder="Название места"></label>
+    <div class="actions">
+      <button class="btn" id="place-save">Проголосовать</button>
+      <span class="status" id="place-status" role="status"></span>
+    </div>
+    <a class="next" href="#res" id="place-next" hidden>Посмотреть итоги →</a>
+  </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="page-res" class="page" hidden>
+    <div class="panel">
+      <div class="card-head"><h2>Сейчас лидируют</h2><span class="sub" id="lead-sub"></span></div>
+      <div class="leaders" id="leaders"></div>
+    </div>
+
+    <div class="panel">
+      <div class="card-head"><h2>Когда</h2><button class="linkbtn" type="button" id="date-more">Подробнее</button></div>
+      <div class="summary">
+        <div class="stat"><b id="s-total">0</b><span id="s-total-sub">человек ответили</span></div>
+        <div class="stat"><b id="s-best">—</b><span>лучший день</span></div>
+        <div class="stat"><b id="s-full">0</b><span>дней, когда могут все</span></div>
+      </div>
+      <div class="mini" id="mini"></div>
       <div class="legend">
         <span><i class="sw l0"></i>могут все</span>
         <span><i class="sw l1"></i>не могут 1–2</span>
         <span><i class="sw l2"></i>не могут 3–5</span>
         <span><i class="sw l3"></i>не могут 6 и больше</span>
       </div>
-      <div class="detail" id="detail"><h3>Нажмите на день, чтобы увидеть, кто не может</h3></div>
-      <h2>Кто ответил</h2>
-      <ul class="who" id="who"></ul>
+      <div class="note" id="res-empty">Пока никто не ответил.</div>
+      <div id="date-full" hidden>
+        <div id="res-body" style="display:none;gap:18px">
+          <h3>Лучшие дни</h3>
+          <ol class="top" id="top"></ol>
+          <h3>Календарь</h3>
+          <div class="grid heat" id="cal-heat"></div>
+          <div class="detail" id="detail"><h3>Нажмите на день, чтобы увидеть, кто не может</h3></div>
+          <h3>Кто ответил</h3>
+          <ul class="who" id="who"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="card-head"><h2>Как отмечаем</h2><span class="sub" id="fmt-total"></span></div>
+      <div class="fres" id="fmt-res"></div>
+      <p class="note" id="fmt-empty">Пока никто не проголосовал.</p>
+    </div>
+
+    <div class="panel">
+      <div class="card-head"><h2>Где</h2><span class="sub" id="place-total"></span></div>
+      <div class="fres" id="place-res"></div>
+      <p class="note" id="place-empty">Пока никто не проголосовал.</p>
     </div>
   </section>
-  </div>
-
-  <div id="page-fmt" class="page" hidden>
-  <section class="panel">
-    <div>
-      <h2>Какой формат вам ближе?</h2>
-      <p class="sub">Можно выбрать несколько. Голосовать необязательно.</p>
-    </div>
-    <label>Имя и фамилия<input id="fm-name" maxlength="60" placeholder="Например, Айгерим С." autocomplete="name"></label>
-    <p class="sub" id="fm-name-hint" hidden>Подставили из вашего ответа по датам</p>
-    <div class="opts" id="fm-opts"></div>
-    <label>Свой вариант (необязательно)<input id="fm-own" maxlength="120" placeholder="Например: баня с коллегами"></label>
-    <p class="sub">Ваш вариант появится в списке, и за него смогут проголосовать другие.</p>
-    <div class="actions">
-      <button class="btn" id="fm-save">Проголосовать</button>
-      <span class="status" id="fm-status" role="status"></span>
-    </div>
-  </section>
-
-  <section id="gate-fmt" class="panel gate">
-    <div><b>Результаты голосования</b><p>Откроются, как только вы проголосуете.</p></div>
-    <button class="btn ghost" type="button" id="peek-fmt">Показать без голоса</button>
-  </section>
-
-  <section id="view-fres" class="panel" hidden>
-    <div class="fres-head"><h2>Результаты</h2><span class="sub" id="fres-total"></span></div>
-    <div class="fres" id="fres"></div>
-    <p class="note" id="fres-empty">Пока никто не проголосовал.</p>
-  </section>
-  </div>
 </div>
 
 <script>
 (() => {
-  // ВСТАВЬТЕ СЮДА ссылку веб-приложения из Apps Script (заканчивается на /exec)
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxNgWmY_4YxblSJJjtSawFb_Yl0EfiVKc5XHYIsugPR-7vjdPgK2-W7v4X3H0Nr8A_3Bg/exec";
-  const CONFIGURED = SCRIPT_URL.startsWith("https://script.google.com/");
   const YEAR = 2026, MONTH = 11; // December (0-based)
   const DAYS_IN = new Date(YEAR, MONTH + 1, 0).getDate();
   const DOW = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
   const DOW_FULL = ["воскресенье","понедельник","вторник","среда","четверг","пятница","суббота"];
-  const ALLOWED = new Set([8,9,10,11,12, 15,16,17,18,19, 22,23,24,25,26]);
-  const offCell = d => { const b = document.createElement("div"); b.className = "day off"; b.textContent = d; b.setAttribute("aria-hidden", "true"); return b; };
+  const DOW_SHORT = ["вс","пн","вт","ср","чт","пт","сб"];
+  const ALLOWED = [8,9,10,11,12, 15,16,17,18,19, 22,23,24,25,26];
+  const ALLOWED_SET = new Set(ALLOWED);
   const key = d => `${YEAR}-12-${String(d).padStart(2,"0")}`;
   const firstOffset = (new Date(YEAR, MONTH, 1).getDay() + 6) % 7;
   const isWe = d => { const w = new Date(YEAR, MONTH, d).getDay(); return w === 0 || w === 6; };
   const label = d => `${d} декабря, ${DOW_FULL[new Date(YEAR, MONTH, d).getDay()]}`;
+  const shortLabel = d => `${d} декабря, ${DOW_SHORT[new Date(YEAR, MONTH, d).getDay()]}`;
   const $ = id => document.getElementById(id);
-
-  let busy = new Set();
-  let responses = [];   // [{id, name, dept, comment, busy:[]}]
-  let selDay = null;
-  let db = null, myId = null, canWrite = true;
-
-  // ---- tabs (Дата / Формат)
-  const tabs = { date: [$("tab-date"), $("page-date")], fmt: [$("tab-fmt"), $("page-fmt")] };
-  function show(which) {
-    for (const [k, [t, v]] of Object.entries(tabs)) { t.setAttribute("aria-selected", k === which); v.hidden = k !== which; }
-    try { localStorage.setItem("korp-tab", which); } catch {}
-  }
-  $("tab-date").onclick = () => show("date");
-  $("tab-fmt").onclick = () => show("fmt");
-
-  // ---- results open after answering (or on "show without answering")
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch {} return null; };
-  let hasDate = false, hasFmt = false;
-  let peekDate = ls("korp-peek-date") === "1", peekFmt = ls("korp-peek-fmt") === "1";
-  function updateGates() {
-    const d = hasDate || peekDate, f = hasFmt || peekFmt;
-    $("gate-date").hidden = d; $("view-res").hidden = !d;
-    $("gate-fmt").hidden = f; $("view-fres").hidden = !f;
-  }
-  $("peek-date").onclick = () => { peekDate = true; ls("korp-peek-date", "1"); updateGates(); renderRes(); };
-  $("peek-fmt").onclick = () => { peekFmt = true; ls("korp-peek-fmt", "1"); updateGates(); renderFmt(); };
+  const nk = s => String(s || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
+  const level = k => k === 0 ? "l0" : k <= 2 ? "l1" : k <= 5 ? "l2" : "l3";
 
-  // ---- my calendar
-  function buildGrid(el, cell) {
-    el.textContent = "";
-    for (const d of DOW) { const h = document.createElement("div"); h.className = "dow"; h.textContent = d; el.appendChild(h); }
-    for (let i = 0; i < firstOffset; i++) { const b = document.createElement("div"); b.className = "day blank"; el.appendChild(b); }
-    for (let d = 1; d <= DAYS_IN; d++) el.appendChild(cell(d));
+  // ---- pages (hash routing)
+  const PAGES = {
+    "":    { id: "page-home",  title: "Давайте решим вместе", lead: "Три коротких вопроса: когда, как и где отмечаем. Отвечайте в любом порядке, а итоги можно посмотреть в любой момент." },
+    date:  { id: "page-date",  title: "Когда", lead: "Выбираем из 15 дней: вторник–суббота, с 8 по 26 декабря. Отметьте дни, когда вы не можете, остальные считаем свободными." },
+    fmt:   { id: "page-fmt",   title: "Как отмечаем", lead: "Какой формат праздника вам ближе?" },
+    place: { id: "page-place", title: "Где", lead: "Где бы вы хотели отметить?" },
+    res:   { id: "page-res",   title: "Итоги", lead: "Что выбрала команда. Обновляется само." }
+  };
+  function route() {
+    const h = location.hash.replace("#", "");
+    const p = PAGES[h] ? h : "";
+    for (const [k, v] of Object.entries(PAGES)) $(v.id).hidden = k !== p;
+    $("title").textContent = PAGES[p].title;
+    $("lead").textContent = PAGES[p].lead;
+    $("back").hidden = p === "";
+    window.scrollTo(0, 0);
+    if (p === "res") load();
   }
+  window.addEventListener("hashchange", route);
+
+  // ---- state
+  let busy = new Set();
+  let responses = [];
+  let selDay = null;
+  let myId = ls("korp-id");
+  if (!myId) { myId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); ls("korp-id", myId); }
+  let myHash = null, loadedMine = false;
+  const hashReady = (async () => {
+    try {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(myId));
+      myHash = [...new Uint8Array(buf).slice(0, 8)].map(b => b.toString(16).padStart(2, "0")).join("");
+    } catch {}
+  })();
+  function rememberName(name) {
+    if (!name) return;
+    ls("korp-name", name);
+    for (const p of ["fmt", "place"]) if (!$(p + "-name").value.trim()) { $(p + "-name").value = name; $(p + "-hint").hidden = false; }
+  }
+
+  // ---- date poll
+  function buildGrid(box, cell) {
+    box.textContent = "";
+    for (const d of DOW) box.appendChild(el("div", "dow", d));
+    for (let i = 0; i < firstOffset; i++) box.appendChild(el("div", "day blank"));
+    for (let d = 1; d <= DAYS_IN; d++) box.appendChild(cell(d));
+  }
+  const offCell = d => { const b = el("div", "day off", d); b.setAttribute("aria-hidden", "true"); return b; };
+  function setStatus(t, cls) { const s = $("status"); s.textContent = t; s.className = "status " + (cls || ""); }
   function renderMe() {
     buildGrid($("cal-me"), d => {
-      if (!ALLOWED.has(d)) return offCell(d);
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "day" + (isWe(d) ? " we" : "") + (busy.has(key(d)) ? " busy" : "");
-      b.textContent = d;
-      b.setAttribute("aria-pressed", busy.has(key(d)));
-      b.setAttribute("aria-label", label(d) + (busy.has(key(d)) ? ": не могу" : ": могу"));
+      if (!ALLOWED_SET.has(d)) return offCell(d);
+      const on = busy.has(key(d));
+      const b = el("button", "day" + (isWe(d) ? " we" : "") + (on ? " busy" : ""), d);
+      b.type = "button";
+      b.setAttribute("aria-pressed", on);
+      b.setAttribute("aria-label", label(d) + (on ? ": не могу" : ": могу"));
       b.onclick = () => { const k = key(d); busy.has(k) ? busy.delete(k) : busy.add(k); renderMe(); setStatus("Есть несохранённые изменения", ""); };
       return b;
     });
@@ -321,31 +411,58 @@ h2 + .sub { margin-top: 4px; }
   }
   $("clear").onclick = () => { busy.clear(); $("f-none").checked = false; renderMe(); setStatus("Есть несохранённые изменения", ""); };
   $("f-none").onchange = () => { renderMe(); setStatus("Есть несохранённые изменения", ""); };
-  function setStatus(t, cls) { const s = $("status"); s.textContent = t; s.className = "status " + (cls || ""); }
 
-  // ---- results
+  $("save").onclick = async () => {
+    const name = $("f-name").value.trim();
+    if (!name) { setStatus("Введите имя, чтобы коллеги поняли, чей это ответ", "err"); $("f-name").focus(); return; }
+    $("save").disabled = true; setStatus("Сохраняю…");
+    try {
+      const r = await fetch(SCRIPT_URL, {
+        method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ id: myId, name, dept: $("f-dept").value.trim(), comment: $("f-cmt").value.trim(),
+          none: $("f-none").checked,
+          busy: $("f-none").checked ? [] : [...busy].filter(k => ALLOWED_SET.has(+k.slice(-2))).sort() })
+      });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error);
+      setStatus("Сохранено. Ответ можно поменять в любой момент", "ok");
+      $("date-next").hidden = false;
+      rememberName(name);
+      load();
+    } catch (e) {
+      setStatus("Не сохранилось, проверьте интернет и попробуйте ещё раз", "err");
+    } finally { $("save").disabled = false; }
+  };
+
+  // ---- date results
   function analyse() {
-    // people who can't come on any day are left out of the day statistics
-    const active = responses.filter(r => !r.none);
+    const active = responses.filter(r => !r.none);   // "won't come at all" is left out of day stats
     const n = active.length;
-    const days = [];
-    for (const d of ALLOWED) {
+    const days = ALLOWED.map(d => {
       const k = key(d);
       const no = active.filter(r => (r.busy || []).includes(k));
-      days.push({ d, k, can: n - no.length, no });
-    }
+      return { d, k, can: n - no.length, no };
+    });
     return { n, days };
   }
   function renderRes() {
     const { n, days } = analyse();
     const out = responses.length - n;
-    $("tab-count").textContent = responses.length ? `· ${responses.length}` : "";
     $("s-total").textContent = n;
     $("s-total-sub").textContent = out ? `выбирают дату · ещё ${out} не придут совсем` : "человек ответили";
     $("res-empty").hidden = n > 0;
-    $("res-empty").textContent = out ? "Пока ответили только те, кто не придёт совсем. Рейтинг дней появится после первого обычного ответа." : "Пока никто не ответил. Как только появятся ответы, здесь будет рейтинг дней.";
     $("res-body").style.display = n ? "grid" : "none";
-    if (!n) { $("s-best").textContent = "—"; $("s-full").textContent = "0"; return; }
+    $("date-more").hidden = !n;
+
+    // mini calendar: 3 weeks × Tue–Sat
+    const mini = $("mini"); mini.textContent = "";
+    for (const w of ["Вт","Ср","Чт","Пт","Сб"]) mini.appendChild(el("div", "dow", w));
+    for (const x of days) {
+      const c = el("div", "c " + (n ? level(x.no.length) : "l-"), x.d);
+      c.title = n ? `${label(x.d)}: могут ${x.can} из ${n}` : label(x.d);
+      mini.appendChild(c);
+    }
+    if (!n) { $("s-best").textContent = "—"; $("s-full").textContent = "0"; return { n, best: null }; }
 
     const ranked = [...days].sort((a, b) => b.can - a.can || a.d - b.d);
     const best = ranked[0];
@@ -354,15 +471,13 @@ h2 + .sub { margin-top: 4px; }
 
     const top = $("top"); top.textContent = "";
     ranked.slice(0, 7).forEach((x, i) => {
-      const li = document.createElement("li");
-      if (selDay === x.d) li.className = "sel";
-      const r = document.createElement("span"); r.className = "rank"; r.textContent = i + 1;
-      const mid = document.createElement("div"); mid.style.minWidth = "0";
-      const t = document.createElement("div"); t.textContent = label(x.d); t.style.fontWeight = "600";
-      const bar = document.createElement("div"); bar.className = "bar"; const fill = document.createElement("i"); fill.style.width = (x.can / n * 100) + "%"; bar.appendChild(fill);
+      const li = el("li", selDay === x.d ? "sel" : "");
+      const mid = el("div"); mid.style.minWidth = "0";
+      const t = el("div", null, label(x.d)); t.style.fontWeight = "600";
+      const bar = el("div", "bar"); const fill = el("i"); fill.style.width = (x.can / n * 100) + "%"; bar.appendChild(fill);
       mid.append(t, bar);
-      const c = document.createElement("span"); c.className = "cnt"; c.textContent = x.can; const sm = document.createElement("small"); sm.textContent = ` / ${n} могут`; c.appendChild(sm);
-      li.append(r, mid, c);
+      const c = el("span", "cnt", x.can); c.appendChild(el("small", null, ` / ${n} могут`));
+      li.append(el("span", "rank", i + 1), mid, c);
       li.onclick = () => { selDay = x.d; renderRes(); };
       top.appendChild(li);
     });
@@ -371,12 +486,8 @@ h2 + .sub { margin-top: 4px; }
       const x = days.find(y => y.d === d);
       if (!x) return offCell(d);
       const k = x.no.length;
-      const lvl = k === 0 ? "l0" : k <= 2 ? "l1" : k <= 5 ? "l2" : "l3";
-      const b = document.createElement("button"); b.type = "button";
-      b.className = `day ${lvl}` + (selDay === d ? " sel" : "");
-      const num = document.createElement("span"); num.textContent = d;
-      const cnt = document.createElement("span"); cnt.className = "n"; cnt.textContent = k === 0 ? "все ✓" : `−${k}`;
-      b.append(num, cnt);
+      const b = el("button", `day ${level(k)}` + (selDay === d ? " sel" : "")); b.type = "button";
+      b.append(el("span", null, d), el("span", "n", k === 0 ? "все ✓" : `−${k}`));
       b.setAttribute("aria-label", `${label(d)}: могут ${x.can} из ${n}`);
       b.onclick = () => { selDay = d; renderRes(); };
       return b;
@@ -385,149 +496,130 @@ h2 + .sub { margin-top: 4px; }
     const det = $("detail"); det.textContent = "";
     if (selDay) {
       const x = days.find(y => y.d === selDay);
-      const h = document.createElement("h3"); h.textContent = `${label(selDay)}: могут ${x.can} из ${n}`;
-      det.appendChild(h);
-      const p = document.createElement("div"); p.className = "people";
-      if (!x.no.length) { const s = document.createElement("span"); s.className = "status ok"; s.textContent = "В этот день могут все 🎉"; p.appendChild(s); }
-      for (const r of x.no) { const c = document.createElement("span"); c.className = "chip no"; c.textContent = (r.name || "Без имени") + (r.dept ? ` · ${r.dept}` : ""); p.appendChild(c); }
+      det.appendChild(el("h3", null, `${label(selDay)}: могут ${x.can} из ${n}`));
+      const p = el("div", "people");
+      if (!x.no.length) p.appendChild(el("span", "status ok", "В этот день могут все 🎉"));
+      for (const r of x.no) p.appendChild(el("span", "chip no", (r.name || "Без имени") + (r.dept ? ` · ${r.dept}` : "")));
       det.appendChild(p);
-    } else {
-      const h = document.createElement("h3"); h.textContent = "Нажмите на день, чтобы увидеть, кто не может"; det.appendChild(h);
-    }
+    } else det.appendChild(el("h3", null, "Нажмите на день, чтобы увидеть, кто не может"));
 
     const who = $("who"); who.textContent = "";
     [...responses].sort((a, b) => (a.name || "").localeCompare(b.name || "", "ru")).forEach(r => {
-      const li = document.createElement("li");
-      const a = document.createElement("span"); a.textContent = (r.name || "Без имени") + (r.dept ? ` · ${r.dept}` : "");
-      const b = document.createElement("span"); const k = (r.busy || []).length; b.textContent = r.none ? "не придёт ни в один день" : k ? `не может: ${k} дн.` : "может в любой день";
-      li.append(a, b);
-      if (r.comment) { const c = document.createElement("span"); c.className = "cmt"; c.textContent = "«" + r.comment + "»"; li.appendChild(c); }
+      const li = el("li");
+      const k = (r.busy || []).length;
+      li.append(el("span", null, (r.name || "Без имени") + (r.dept ? ` · ${r.dept}` : "")),
+                el("span", null, r.none ? "не придёт ни в один день" : k ? `не может: ${k} дн.` : "может в любой день"));
+      if (r.comment) li.appendChild(el("span", "cmt", "«" + r.comment + "»"));
       who.appendChild(li);
     });
+    return { n, best };
   }
-
-  // ---- save
-  $("save").onclick = async () => {
-    const name = $("f-name").value.trim();
-    if (!name) { setStatus("Введите имя, чтобы коллеги поняли, чей это ответ", "err"); $("f-name").focus(); return; }
-    if (!CONFIGURED) { setStatus("Опрос ещё не подключён к таблице", "err"); return; }
-    $("save").disabled = true; setStatus("Сохраняю…");
-    try {
-      const r = await fetch(SCRIPT_URL, {
-        method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ id: myId, name, dept: $("f-dept").value.trim(), comment: $("f-cmt").value.trim(),
-          none: $("f-none").checked,
-          busy: $("f-none").checked ? [] : [...busy].filter(k => ALLOWED.has(+k.slice(-2))).sort() })
-      });
-      const j = await r.json();
-      if (!j.ok) throw new Error(j.error);
-      setStatus("Сохранено. Итоги ниже. Ответ можно поменять с этого же устройства", "ok");
-      ls("korp-name", name);
-      if (!$("fm-name").value.trim()) { $("fm-name").value = name; $("fm-name-hint").hidden = false; }
-      hasDate = true; updateGates();
-      load();
-    } catch (e) {
-      setStatus("Не сохранилось, проверьте интернет и попробуйте ещё раз", "err");
-    } finally { $("save").disabled = false; }
+  $("date-more").onclick = () => {
+    const f = $("date-full"); f.hidden = !f.hidden;
+    $("date-more").textContent = f.hidden ? "Подробнее" : "Свернуть";
   };
 
-  // ---- format vote
-  const FIXED = [
-    "Общий корпоратив с другими коллективами (шоу-программа, социализация)",
-    "Свой корпоратив в VIP-зале заведения с шоу-программой от Show Today и т.п."
-  ];
-  let fmt = { options: FIXED.slice(), votes: [] };
-  let fmChecked = new Set();       // labels this viewer has ticked
-  let fmLoadedMine = false;
-  const nk = s => String(s || "").toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ").trim();
-  const setFmStatus = (t, cls) => { const s = $("fm-status"); s.textContent = t; s.className = "status " + (cls || ""); };
-
-  function renderFmtOptions() {
-    const box = $("fm-opts"); box.textContent = "";
-    fmt.options.forEach((o, i) => {
-      const l = document.createElement("label"); l.className = "opt";
-      const inp = document.createElement("input"); inp.type = "checkbox"; inp.id = "fm-o" + i;
-      inp.checked = [...fmChecked].some(c => nk(c) === nk(o));
-      inp.onchange = () => {
-        for (const c of [...fmChecked]) if (nk(c) === nk(o)) fmChecked.delete(c);
-        if (inp.checked) fmChecked.add(o);
-        setFmStatus("Есть несохранённые изменения", "");
-      };
-      const txt = document.createElement("span"); txt.textContent = o;
-      if (!FIXED.includes(o)) { const s = document.createElement("small"); s.textContent = "предложил кто-то из коллег"; txt.appendChild(s); }
-      l.append(inp, txt); box.appendChild(l);
-    });
+  // ---- option polls (format, place)
+  const POLLS = {
+    fmt:   { kind: "format", fixed: ["Общий корпоратив с другими коллективами (шоу-программа, социализация)", "Свой корпоратив в VIP-зале заведения с шоу-программой от Show Today и т.п."] },
+    place: { kind: "place",  fixed: ["Ария"] }
+  };
+  for (const [p, cfg] of Object.entries(POLLS)) {
+    cfg.data = { options: cfg.fixed.slice(), votes: [] };
+    cfg.checked = new Set();
+    cfg.loadedMine = false;
+    const setSt = (t, cls) => { const s = $(p + "-status"); s.textContent = t; s.className = "status " + (cls || ""); };
+    cfg.setSt = setSt;
+    cfg.renderOptions = () => {
+      const box = $(p + "-opts"); box.textContent = "";
+      cfg.data.options.forEach((o, i) => {
+        const l = el("label", "opt");
+        const inp = el("input"); inp.type = "checkbox"; inp.id = `${p}-o${i}`;
+        inp.checked = [...cfg.checked].some(c => nk(c) === nk(o));
+        inp.onchange = () => {
+          for (const c of [...cfg.checked]) if (nk(c) === nk(o)) cfg.checked.delete(c);
+          if (inp.checked) cfg.checked.add(o);
+          setSt("Есть несохранённые изменения", "");
+        };
+        const txt = el("span", null, o);
+        if (!cfg.fixed.includes(o)) txt.appendChild(el("small", null, "предложил кто-то из коллег"));
+        l.append(inp, txt); box.appendChild(l);
+      });
+    };
+    cfg.rows = () => {
+      const votes = cfg.data.votes || [];
+      const mine = votes.find(v => v.id === myHash);
+      return cfg.data.options.map(o => ({
+        o, n: votes.filter(v => (v.choices || []).some(c => nk(c) === nk(o))).length,
+        me: !!mine && (mine.choices || []).some(c => nk(c) === nk(o))
+      })).sort((a, b) => b.n - a.n);
+    };
+    cfg.renderResults = () => {
+      const votes = cfg.data.votes || [];
+      $(p + "-total").textContent = votes.length ? `проголосовали ${votes.length}` : "";
+      $(p + "-empty").hidden = votes.length > 0;
+      const box = $(p + "-res"); box.textContent = "";
+      if (!votes.length) return;
+      for (const r of cfg.rows()) {
+        const row = el("div", "row"), line = el("div", "line");
+        const a = el("span", null, r.o);
+        if (r.me) a.appendChild(el("span", "mine", "ваш выбор"));
+        line.append(a, el("b", null, `${r.n} · ${Math.round(r.n / votes.length * 100)}%`));
+        const bar = el("div", "bar"), fill = el("i"); fill.style.width = (r.n / votes.length * 100) + "%"; bar.appendChild(fill);
+        row.append(line, bar); box.appendChild(row);
+      }
+    };
+    $(p + "-name").oninput = () => { $(p + "-hint").hidden = true; };
+    $(p + "-save").onclick = async () => {
+      const name = $(p + "-name").value.trim();
+      const own = $(p + "-own").value.trim();
+      if (!name) { setSt("Введите имя: так один человек голосует один раз", "err"); $(p + "-name").focus(); return; }
+      if (!cfg.checked.size && !own) { setSt("Отметьте хотя бы один вариант или впишите свой", "err"); return; }
+      $(p + "-save").disabled = true; setSt("Сохраняю…");
+      try {
+        const r = await fetch(SCRIPT_URL, {
+          method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ kind: cfg.kind, id: myId, name, choices: [...cfg.checked], own })
+        });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error);
+        if (own) cfg.checked.add(own);
+        $(p + "-own").value = "";
+        rememberName(name);
+        setSt("Голос учтён, его можно изменить", "ok");
+        $(p + "-next").hidden = false;
+        load();
+      } catch (e) {
+        setSt("Не сохранилось, проверьте интернет и попробуйте ещё раз", "err");
+      } finally { $(p + "-save").disabled = false; }
+    };
   }
 
-  function renderFmt() {
-    const votes = fmt.votes || [];
-    $("tab-fcount").textContent = votes.length ? `· ${votes.length}` : "";
-    $("fres-total").textContent = votes.length ? `проголосовали ${votes.length}` : "";
-    $("fres-empty").hidden = votes.length > 0;
-    const mine = votes.find(v => v.id === myHash);
-    const rows = fmt.options.map(o => ({
-      o, n: votes.filter(v => (v.choices || []).some(c => nk(c) === nk(o))).length,
-      me: !!mine && (mine.choices || []).some(c => nk(c) === nk(o))
-    })).sort((a, b) => b.n - a.n);
-    const box = $("fres"); box.textContent = "";
-    if (!votes.length) return;
-    for (const r of rows) {
-      const row = document.createElement("div"); row.className = "row";
-      const line = document.createElement("div"); line.className = "line";
-      const a = document.createElement("span"); a.textContent = r.o;
-      if (r.me) { const m = document.createElement("span"); m.className = "mine"; m.textContent = "ваш выбор"; a.appendChild(m); }
-      const b = document.createElement("b"); b.textContent = `${r.n} · ${Math.round(r.n / votes.length * 100)}%`;
-      line.append(a, b);
-      const bar = document.createElement("div"); bar.className = "bar"; const fill = document.createElement("i"); fill.style.width = (r.n / votes.length * 100) + "%"; bar.appendChild(fill);
-      row.append(line, bar); box.appendChild(row);
+  // ---- leaders
+  function renderLeaders(dateInfo) {
+    const box = $("leaders"); box.textContent = "";
+    const add = (k, v, sub, n) => {
+      const row = el("div", "leader");
+      const vv = el("span", "v", v); if (sub) vv.appendChild(el("small", null, sub));
+      row.append(el("span", "k", k), vv, el("span", "n", n));
+      box.appendChild(row);
+    };
+    if (dateInfo.best) {
+      const ties = analyse().days.filter(x => x.can === dateInfo.best.can).map(x => x.d);
+      add("📅", shortLabel(dateInfo.best.d), ties.length > 1 ? `так же подходят: ${ties.filter(d => d !== dateInfo.best.d).join(", ")} дек` : "", `${dateInfo.best.can} из ${dateInfo.n}`);
+    } else add("📅", "Дата", "пока нет ответов", "");
+    for (const [p, icon] of [["fmt", "🎉"], ["place", "📍"]]) {
+      const votes = POLLS[p].data.votes || [];
+      const r = POLLS[p].rows()[0];
+      if (votes.length && r && r.n) add(icon, r.o, "", `${Math.round(r.n / votes.length * 100)}%`);
+      else add(icon, p === "fmt" ? "Формат" : "Место", "пока нет голосов", "");
     }
+    $("lead-sub").textContent = responses.length ? `ответили по датам: ${responses.length}` : "";
   }
 
-  $("fm-name").oninput = () => { $("fm-name-hint").hidden = true; };
-  $("fm-save").onclick = async () => {
-    const name = $("fm-name").value.trim();
-    const own = $("fm-own").value.trim();
-    if (!name) { setFmStatus("Введите имя: так один человек голосует один раз", "err"); $("fm-name").focus(); return; }
-    if (!fmChecked.size && !own) { setFmStatus("Отметьте хотя бы один вариант или впишите свой", "err"); return; }
-    if (!CONFIGURED) { setFmStatus("Опрос ещё не подключён к таблице", "err"); return; }
-    $("fm-save").disabled = true; setFmStatus("Сохраняю…");
-    try {
-      const r = await fetch(SCRIPT_URL, {
-        method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ kind: "format", id: myId, name, choices: [...fmChecked], own })
-      });
-      const j = await r.json();
-      if (!j.ok) throw new Error(j.error);
-      if (own) fmChecked.add(own);
-      $("fm-own").value = "";
-      ls("korp-name", name);
-      hasFmt = true; updateGates();
-      setFmStatus("Голос учтён. Результаты ниже, голос можно изменить", "ok");
-      load();
-    } catch (e) {
-      setFmStatus("Не сохранилось, проверьте интернет и попробуйте ещё раз", "err");
-    } finally { $("fm-save").disabled = false; }
-  };
-
-  // ---- boot
-  renderMe(); renderRes(); renderFmtOptions(); updateGates();
-  if (ls("korp-tab") === "fmt") show("fmt");
-  { const n = ls("korp-name"); if (n) { $("fm-name").value = n; $("fm-name-hint").hidden = false; } }
-
-  // personal id lives in this browser, so the same person can edit their answer later
-  try { myId = localStorage.getItem("korp-id"); } catch {}
-  if (!myId) { myId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now()); try { localStorage.setItem("korp-id", myId); } catch {} }
-  let myHash = null, loadedMine = false;
-  const hashReady = (async () => {
-    try {
-      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(myId));
-      myHash = [...new Uint8Array(buf).slice(0, 8)].map(b => b.toString(16).padStart(2, "0")).join("");
-    } catch {}
-  })();
-
+  // ---- load
   const note = $("offline-note");
   async function load() {
-    if (!CONFIGURED) return;
     await hashReady;
     try {
       const r = await fetch(SCRIPT_URL);
@@ -540,32 +632,31 @@ h2 + .sub { margin-top: 4px; }
         if (mine) {
           $("f-name").value = mine.name || ""; $("f-dept").value = mine.dept || ""; $("f-cmt").value = mine.comment || ""; $("f-none").checked = !!mine.none;
           busy = new Set(mine.busy || []); renderMe(); setStatus("Это ваш сохранённый ответ, его можно поменять", "ok");
-          if (mine.name) { ls("korp-name", mine.name); if (!$("fm-name").value.trim()) { $("fm-name").value = mine.name; $("fm-name-hint").hidden = false; } }
+          rememberName(mine.name);
         }
       }
-      if (myHash && responses.some(x => x.id === myHash)) hasDate = true;
-      if (j.format) {
-        fmt = { options: j.format.options && j.format.options.length ? j.format.options : FIXED.slice(), votes: j.format.votes || [] };
-        const fm = fmt.votes.find(v => v.id === myHash);
-        if (fm) {
-          hasFmt = true;
-          if (!fmLoadedMine) { fmLoadedMine = true; fmChecked = new Set(fm.choices || []); setFmStatus("Это ваш голос, его можно изменить", "ok"); }
-        }
-        renderFmtOptions();
+      for (const [p, cfg] of Object.entries(POLLS)) {
+        const d = j[cfg.kind];
+        if (!d) continue;
+        cfg.data = { options: d.options && d.options.length ? d.options : cfg.fixed.slice(), votes: d.votes || [] };
+        const mine = cfg.data.votes.find(v => v.id === myHash);
+        if (mine && !cfg.loadedMine) { cfg.loadedMine = true; cfg.checked = new Set(mine.choices || []); cfg.setSt("Это ваш голос, его можно изменить", "ok"); }
+        cfg.renderOptions(); cfg.renderResults();
       }
-      updateGates();
-      renderRes(); renderFmt();
+      renderLeaders(renderRes());
     } catch {
       note.hidden = false; note.textContent = "Не удалось загрузить ответы. Проверьте интернет и обновите страницу.";
     }
   }
-  if (!CONFIGURED) {
-    note.hidden = false; note.textContent = "Опрос ещё не подключён к Google Таблице: организатору нужно вставить ссылку на скрипт в index.html.";
-  } else {
-    load();
-    setInterval(() => { if (!document.hidden) load(); }, 30000);
-    $("tab-fmt").addEventListener("click", load);
-  }
+
+  // ---- boot
+  { const n = ls("korp-name"); if (n) rememberName(n); }
+  renderMe();
+  for (const cfg of Object.values(POLLS)) { cfg.renderOptions(); cfg.renderResults(); }
+  renderLeaders(renderRes());
+  route();
+  load();
+  setInterval(() => { if (!document.hidden) load(); }, 30000);
 })();
 </script>
 
