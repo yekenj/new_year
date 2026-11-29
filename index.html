@@ -88,6 +88,7 @@ textarea { resize: vertical; min-height: 60px; }
 .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .btn { font: 700 15px var(--font-body); border: 0; border-radius: 10px; padding: 12px 20px; background: var(--accent); color: var(--accent-fg); cursor: pointer; }
 .btn:disabled { opacity: .5; cursor: default; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
 .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
 .status { font-size: 14px; color: var(--muted); }
 .status.ok { color: var(--accent); font-weight: 600; }
@@ -238,6 +239,7 @@ h2 + .sub { margin-top: 4px; }
     <div class="actions">
       <button class="btn" id="save">Сохранить ответ</button>
       <button class="btn ghost" id="clear" type="button">Сбросить дни</button>
+      <a class="btn ghost" href="#">← Все вопросы</a>
       <span class="status" id="status" role="status"></span>
     </div>
     <a class="next" href="#fmt" id="date-next" hidden>Дальше: как отмечаем →</a>
@@ -255,6 +257,7 @@ h2 + .sub { margin-top: 4px; }
     <label>Свой вариант (необязательно)<input id="fmt-own" maxlength="120" placeholder="Например: баня с коллегами"></label>
     <div class="actions">
       <button class="btn" id="fmt-save">Проголосовать</button>
+      <a class="btn ghost" href="#">← Все вопросы</a>
       <span class="status" id="fmt-status" role="status"></span>
     </div>
     <a class="next" href="#place" id="fmt-next" hidden>Дальше: где →</a>
@@ -271,6 +274,7 @@ h2 + .sub { margin-top: 4px; }
     <label>Свой вариант (необязательно)<input id="place-own" maxlength="120" placeholder="Название места"></label>
     <div class="actions">
       <button class="btn" id="place-save">Проголосовать</button>
+      <a class="btn ghost" href="#">← Все вопросы</a>
       <span class="status" id="place-status" role="status"></span>
     </div>
     <a class="next" href="#res" id="place-next" hidden>Посмотреть итоги →</a>
