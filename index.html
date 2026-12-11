@@ -482,7 +482,7 @@ h2 + .sub { margin-top: 4px; }
   // ---- option polls (format, place)
   const POLLS = {
     fmt:   { kind: "format", fixed: ["Общий корпоратив с другими коллективами (шоу-программа, социализация)", "Свой корпоратив в VIP-зале заведения с шоу-программой от Show Today и т.п."] },
-    place: { kind: "place",  fixed: ["Ария"] }
+    place: { kind: "place",  fixed: [] }
   };
   for (const [p, cfg] of Object.entries(POLLS)) {
     cfg.data = { options: cfg.fixed.slice(), votes: [] };
